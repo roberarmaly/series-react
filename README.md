@@ -1,16 +1,12 @@
-# React + Vite
+התשובות
+3- תקלה #3 – למה המסך לא השתנה כשהמשתנה votes גדל?
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+המשתנה votes גדל, אבל המסך לא השתנה כי הוא היה משתנה רגיל ב-JavaScript. React לא מזהה אוטומטית שינויים במשתנים רגילים ולכן לא מעדכן את המסך. לעומת זאת, useState שומר את הערך בתוך ה-state של React ומעדכן את המסך בכל פעם שהערך משתנה.
 
-Currently, two official plugins are available:
+2- איזה key בחרתם ב-SeriesList, ולמה לא כדאי להשתמש ב-index?
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+בחרתי להשתמש ב-ID ייחודי של כל סדרה בתור ה-key. לא כדאי להשתמש ב-index כי אם הסדר של הסדרות משתנה, React עלול לזהות פריט לא נכון. שימוש ב-ID ייחודי עוזר ל-React לזהות כל סדרה בצורה נכונה.
 
-## React Compiler
+1- חלק C3 – למה מיינתם עותק, ומה היה קורה אם הייתם ממיינים את המערך series עצמו?
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+מיינתי עותק של המערך כדי לא לשנות את המערך המקורי. אם הייתי ממיין את series עצמו, הייתי משנה את סדר הסדרות גם במערך המקורי. זה עלול להשפיע על רכיבים אחרים שמשתמשים באותו מערך.

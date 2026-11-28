@@ -1,20 +1,25 @@
+
 import SeriesCard from "./SeriesCard.jsx";
-function SeriesList({series}){
-    return(
-        <section class="series-list">
-            {series.map((item) => (
+
+function SeriesList({ series, savedSeries, toggleSaved }) {
+  return (
+    <section className="series-list">
+      {series.map((item) => (
         <SeriesCard
-        key={item.id}
-        title={item.title}
-        genre={item.genre}
-        startYear={item.startYear}
-        creator={item.creator.name}
-        ended={item.ended}
-        nextYear={item.nextSeason?.year}
-        seasons={item.seasons}
+          key={item.id}
+          title={item.title}
+          genre={item.genre}
+          startYear={item.startYear}
+          creator={item.creator.name}
+          ended={item.ended}
+          nextYear={item.nextSeason?.year}
+          seasons={item.seasons}
+          saved={savedSeries.includes(item.id)}
+          onToggleSaved={() => toggleSaved(item.id)}
         />
-        ))}
-        </section>
-        );
+      ))}
+    </section>
+  );
 }
+
 export default SeriesList;

@@ -1,3 +1,4 @@
+
 import { platform, series } from "./data/series.js";
 import Header from "./components/Header.jsx";
 import SeriesList from "./components/SeriesList.jsx";
@@ -5,24 +6,38 @@ import { useState } from "react";
 
 function App() {
   const [onlyRunning, setOnlyRunning] = useState(false);
-const [sortByYear, setSortByYear] = useState(false);
-      let displayedSeries = [...series];
+  const [sortByYear, setSortByYear] = useState(false);
+  const [savedSeries, setSavedSeries] = useState([]);
 
-    if (onlyRunning) {
-      displayedSeries = displayedSeries.filter(
-        (item) => item.ended === false
-      );
-    }
+  function toggleSaved(id) {
+    setSavedSeries(prev =>
+      prev.includes(id)
+        ? prev.filter(savedId => savedId !== id)
+        : [...prev, id]
+    );
+  }
 
-    if (sortByYear) {
-      displayedSeries.sort(
-        (a, b) => a.startYear - b.startYear
-      );
-    }
+  let displayedSeries = [...series];
+
+  if (onlyRunning) {
+    displayedSeries = displayedSeries.filter(
+      (item) => item.ended === false
+    );
+  }
+
+  if (sortByYear) {
+    displayedSeries.sort(
+      (a, b) => a.startYear - b.startYear
+    );
+  }
+
   return (
-    
     <div>
-      <Header platform={platform} count={series.length} />
+      <Header
+        platform={platform}
+        count={series.length}
+        savedCount={savedSeries.length}
+      />
 
       <main className="page">
         <div className="toolbar">
@@ -40,14 +55,18 @@ const [sortByYear, setSortByYear] = useState(false);
             מיון לפי שנה
           </button>
         </div>
+
         <h2 className="page__title">
           הסדרות ({displayedSeries.length})
         </h2>
 
-        <SeriesList series={displayedSeries} />
+        <SeriesList
+          series={displayedSeries}
+          savedSeries={savedSeries}
+          toggleSaved={toggleSaved}
+        />
       </main>
     </div>
-    
   );
 }
 
