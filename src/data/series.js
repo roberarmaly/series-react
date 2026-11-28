@@ -1,4 +1,3 @@
-import { platform, series } from "./data/series.js";
 export const platform = "SeriesHub";
 
 export const series = [
